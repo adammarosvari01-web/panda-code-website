@@ -212,3 +212,23 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 
 .bar .pause { margin-left: 12px; padding: 3px 10px; font: inherit; font-size: .75rem; color: #c9c9c4; background: none; border: 1px solid #3a3d3b; border-radius: 6px; cursor: pointer; }
 .bar .pause:hover { color: #fff; border-color: #777; }
+
+/* the pandas are alive: they breathe, tilt their heads, blink, twitch their ears and wave */
+.pd .ey, .pd .er, .pd .hd, .pd .wave, .pd .zz { transform-box: fill-box; }
+.pd .ey { transform-origin: center; animation: blink 4.6s var(--d) infinite; }
+.pd .hd { transform-origin: 50% 100%; animation: perk 7s var(--d) ease-in-out infinite; }
+.pd .hd.sleep { animation: doze 4s var(--d) ease-in-out infinite; }
+.pd .er { transform-origin: 50% 90%; animation: twitch-l 5.3s var(--d) infinite; }
+.pd .er.r { animation: twitch-r 6.7s var(--d) infinite; }
+.pd .wave { transform-origin: 25% 15%; animation: wave 5s var(--d) ease-in-out infinite; }
+.pd .zz { animation: zz 3s ease-in-out infinite; }
+.pd.joy { transform-origin: 50% 100%; animation: joy .8s ease-out; }
+.sitter, .mark, .mini, .face { cursor: pointer; }
+@keyframes blink { 0%, 43%, 47%, 90%, 92.5%, 95%, 100% { transform: scaleY(1); } 45%, 91%, 94% { transform: scaleY(.08); } }
+@keyframes perk { 0%, 18%, 100% { transform: rotate(0) scale(1); } 24%, 38% { transform: rotate(-5deg) scale(1.01); } 46%, 54% { transform: rotate(0) scale(1); } 58% { transform: scale(1.04, .96); } 63% { transform: scale(.97, 1.04); } 68% { transform: scale(1); } 76%, 88% { transform: rotate(5deg); } 94% { transform: rotate(0) scale(1.015, 1.02); } }
+@keyframes doze { 50% { transform: rotate(4deg) scale(1.025, .975); } }
+@keyframes twitch-l { 0%, 70%, 82%, 100% { transform: rotate(0); } 73%, 79% { transform: rotate(-16deg); } 76% { transform: rotate(3deg); } }
+@keyframes twitch-r { 0%, 34%, 46%, 100% { transform: rotate(0); } 37%, 43% { transform: rotate(16deg); } 40% { transform: rotate(-3deg); } }
+@keyframes wave { 0%, 50%, 100% { transform: rotate(0); } 58%, 74% { transform: rotate(-95deg); } 66%, 82% { transform: rotate(-65deg); } 90% { transform: rotate(0); } }
+@keyframes zz { 0% { opacity: 0; transform: translate(-3px, 5px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(5px, -9px); } }
+@keyframes joy { 18% { scale: 1.14 .84; } 42% { scale: .9 1.14; rotate: -7deg; } 64% { scale: 1.07 .94; rotate: 6deg; } 82% { scale: .98 1.03; rotate: -2deg; } }
