@@ -6,21 +6,22 @@ const holes = Array.from({ length: 9 }, (_, i) => {
   return b;
 });
 let score = 0, left = 0, clock, popper;
-let best = +localStorage.getItem('pandaBest') || 0; $('best').textContent = best;
-const hide = b => { b.classList.remove('up'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('panda!', 'empty')); };
+let best = 0;
+try { best = +localStorage.getItem('pandaBest') || 0; } catch { } // storage can be blocked $('best').textContent = best;
+const hide = b => { clearTimeout(b.timer); b.classList.remove('up'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('panda!', 'empty')); };
 function pop() {
   const free = holes.filter(h => !h.classList.contains('up')), b = free[Math.floor(Math.random() * free.length)];
-  if (b) { b.classList.add('up'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('empty', 'panda!')); setTimeout(() => hide(b), 700 + left * 20); }
+  if (b) { b.classList.add('up'); b.setAttribute('aria-label', b.getAttribute('aria-label').replace('empty', 'panda!')); b.timer = setTimeout(() => hide(b), 700 + left * 20); }
   popper = setTimeout(pop, 300 + left * 18);
 }
 $('start').addEventListener('click', () => {
   if (left > 0) return;
-  score = 0; left = 30; $('score').textContent = 0; $('time').textContent = left; $('start').textContent = 'Playing'; pop();
+  holes.forEach(hide); score = 0; left = 30; $('score').textContent = 0; $('time').textContent = left; $('start').textContent = 'Playing'; pop();
   clock = setInterval(() => {
     $('time').textContent = --left;
     if (left > 0) return;
     clearInterval(clock); clearTimeout(popper); holes.forEach(hide); $('start').textContent = 'Play again';
-    if (score > best) { best = score; localStorage.setItem('pandaBest', best); $('best').textContent = best; }
+    if (score > best) { best = score; try { localStorage.setItem('pandaBest', best); } catch { } $('best').textContent = best; }
   }, 1000);
 });
 // holes show a sleepy hello before the game starts

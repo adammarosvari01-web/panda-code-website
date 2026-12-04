@@ -15,7 +15,7 @@
 <meta property="og:description" content="Panda Code is a free, open source terminal coding agent for AI models that run on your own computer.">
 <meta property="og:url" content="https://adammarosvari01-web.github.io/panda-code-website/">
 <link rel="icon" href="panda.svg?v=1796418331">
-<link rel="stylesheet" href="style.css?v=1796426421">
+<link rel="stylesheet" href="style.css?v=1796427454">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Panda Code","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://adammarosvari01-web.github.io/panda-code-website/"}</script>
 </head>
 <body>
@@ -26,7 +26,7 @@
     <nav aria-label="Main">
       <a href="#features">Features</a><a href="#hardware">Hardware</a><a href="#commands">Commands</a><a href="#faq">FAQ</a>
       <a href="https://github.com/adammarosvari01-web/panda-code" rel="noreferrer">GitHub</a>
-      <a class="button small cta" href="#install">Get started</a>
+      <a class="button small" href="#install">Get started</a>
     </nav>
   </div>
 </header>
@@ -45,8 +45,9 @@
         <span class="sitter" data-panda="head"></span>
         <svg class="grip left" viewBox="0 0 46 32" aria-hidden="true"><ellipse fill="#000" stroke="rgba(255,255,255,.55)" stroke-width="1.5" cx="23" cy="16" rx="22" ry="15"/></svg><svg class="grip right" viewBox="0 0 46 32" aria-hidden="true"><ellipse fill="#000" stroke="rgba(255,255,255,.55)" stroke-width="1.5" cx="23" cy="16" rx="22" ry="15"/></svg>
         <div class="session">
-          <div class="bar"><i></i><i></i><i></i><span>panda-code — example session</span></div>
-          <div class="log" id="log" role="log" aria-label="Example session"></div>
+          <div class="bar"><i></i><i></i><i></i><span>panda-code — example session</span><button type="button" class="pause" id="pause">Pause</button></div>
+          <p class="sr">Animated example: Panda Code is asked to fix a problem, reads the files, finds the cause, edits and checks the result.</p>
+          <div class="log" id="log" aria-hidden="true"></div>
         </div>
       </figure>
     </div>
@@ -142,7 +143,7 @@
         <details><summary>Does it cost anything?</summary><p>No. Panda Code is open source under the MIT licence, and a local model has no price per message.</p></details>
         <details><summary>Does my code leave my computer?</summary><p>With a local model, your conversations with it stay on your machine. Web search and downloads connect to the internet when you use them. If you point Panda Code at a remote server, your code goes to that server.</p></details>
         <details><summary>Which model should I start with?</summary><p>One that fits fully in your graphics memory. With Ollama and no models installed, Panda Code lists the ones that suit your computer.</p></details>
-        <details><summary>Which systems does it run on?</summary><p>Windows, macOS and Linux. On macOS and Linux it needs Node.js 20.3 or newer.</p></details>
+        <details><summary>Which systems does it run on?</summary><p>Windows, macOS and Linux. It needs Node.js 20.3 or newer, and installing with npm also needs Git.</p></details>
       </div>
     </div>
   </section>
@@ -161,7 +162,7 @@
   <div class="wrap foot"><p>Panda Code</p><nav aria-label="Footer"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="usage.html">Working time</a><a href="den.html">Panda den</a><a href="#main">Back to top</a></nav></div>
 </footer>
 <script src="pandas.js?v=1796425293"></script>
-<script src="app.js?v=1796426421"></script>
+<script src="app.js?v=1796427454"></script>
 <script src="reveal.js?v=1796418314"></script>
 </body>
 </html>

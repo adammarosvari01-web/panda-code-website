@@ -149,7 +149,7 @@ footer { background: radial-gradient(ellipse 70% 65% at 50% 45%, rgba(255, 255, 
 .den .button { padding: .45rem 1.1rem; }
 
 @media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hw, .explorer, .setup, .faq { grid-template-columns: minmax(0, 1fr); } .result { border-left: 0; border-top: 1px solid var(--edge); } .list { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); border-right: 0; border-bottom: 1px solid var(--edge); } .steps { border-right: 0; border-bottom: 1px solid var(--edge); } .works .wrap { justify-content: center; text-align: center; } .works ul { justify-content: center; } }
-@media (max-width: 640px) { .top { position: static; } .features { grid-template-columns: minmax(0, 1fr); } .log { height: 400px; font-size: .78rem; } .quick { display: flex; } }
+@media (max-width: 640px) { .top { position: static; } .features { grid-template-columns: minmax(0, 1fr); } .quick { display: flex; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* account page */
@@ -200,12 +200,15 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 @media (max-width: 640px) {
   .top .wrap { position: relative; padding-block: .8rem .2rem; }
   .top .brand { min-height: 44px; }
-  .top nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; font-size: .86rem; }
-  .top nav a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+  .top nav { width: 100%; justify-content: space-between; gap: 0 .25rem; font-size: .86rem; }
+  .top nav a:not(.button) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .top nav a.button { position: absolute; right: 0; top: .9rem; min-height: 42px; display: inline-flex; align-items: center; }
   .foot nav { gap: 0 1.2rem; }
-  .foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .log { font-size: .88rem; height: 470px; padding: 16px 14px; }
   .log .step { font-size: .84rem; }
   .bar span { font-size: .72rem; }
 }
+
+.bar .pause { margin-left: 12px; padding: 3px 10px; font: inherit; font-size: .75rem; color: #c9c9c4; background: none; border: 1px solid #3a3d3b; border-radius: 6px; cursor: pointer; }
+.bar .pause:hover { color: #fff; border-color: #777; }

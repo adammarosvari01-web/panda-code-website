@@ -43,20 +43,23 @@ async function play(n) {
   }
 }
 // the sessions take turns every 10 seconds; typing starts again each time the terminal comes back into view
-let shown = 0, timer = 0;
+let shown = 0, timer = 0, paused = calm; // with reduced motion the examples wait for the button
+const label = () => { $('pause').textContent = paused ? 'Play' : 'Pause'; };
+$('pause').addEventListener('click', () => { paused = !paused; label(); if (!paused) play(shown = (shown + 1) % sessions.length); });
+label();
 new IntersectionObserver(seen => {
   const visible = seen[seen.length - 1].isIntersecting;
   if (!visible) { clearInterval(timer); timer = 0; return; }
   if (timer) return;
-  play(shown);
-  timer = setInterval(() => { if (!document.hidden) play(shown = (shown + 1) % sessions.length); }, 10000);
+  if (!paused || !$('log').childElementCount) play(shown);
+  timer = setInterval(() => { if (!paused && !document.hidden) play(shown = (shown + 1) % sessions.length); }, 10000);
 }).observe($('log'));
 
 const raw = 'https://raw.githubusercontent.com/adammarosvari01-web/panda-code/main/';
 const systems = [
   { name: 'Linux', line: `curl -fsSL ${raw}get-panda.sh | sh`, after: 'Needs Node.js 20.3 or newer. Then open a new terminal and type pandacode.' },
   { name: 'macOS', line: `curl -fsSL ${raw}get-panda.sh | sh`, after: 'Needs Node.js 20.3 or newer. Then open a new terminal and type pandacode.' },
-  { name: 'Windows', line: 'npm install -g github:adammarosvari01-web/panda-code', after: 'Needs Node.js 20.3 or newer and Git. Then open a new terminal and type pandacode.' },
+  { name: 'Windows', line: 'npm install -g github:adammarosvari01-web/panda-code', after: 'Needs Node.js 20.3 or newer and Git. Then open a new terminal and type pandacode. If PowerShell says running scripts is disabled, use Command Prompt for both. If you installed panda.exe before, delete the %LOCALAPPDATA%\\Programs\\PandaCode folder so the old copy does not run instead.' },
 ];
 let current;
 function choose(s) { current = s; $('line').textContent = s.line; $('after').textContent = s.after; $('copy').textContent = 'Copy command'; for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === s.name); }
