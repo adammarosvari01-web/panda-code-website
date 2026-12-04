@@ -62,7 +62,11 @@ function fit() {
   $('gb').textContent = v + ' GB';
   $('size').textContent = `Models up to about ${size} billion parameters`;
   const [pose, text] = v <= 6 ? ['sleep', 'Small models. Good for short questions and small edits.'] : v <= 12 ? ['head', 'A solid start for everyday coding help.'] : v <= 20 ? ['wink', 'Comfortable for real work on small and medium projects.'] : v <= 32 ? ['cool', 'Great. Strong coding models fit here.'] : ['wow', 'A big den. Large models with room to spare.'];
-  $('verdict').textContent = text; $('face').innerHTML = pandaSVG(pose); $('face').style.width = 100 + v * 2.2 + 'px';
+  $('verdict').textContent = text; $('face').innerHTML = pandaSVG(pose); $('face').style.width = 70 + v * 1.8 + 'px';
+  $('tiers').replaceChildren(...[[8, 'Around 7 to 8 billion', 'quick help'], [14, 'Around 14 billion', 'everyday coding'], [30, 'Around 30 billion', 'strong coding'], [70, 'Around 70 billion', 'very large']].map(([b, name, use]) => {
+    const li = document.createElement('li'), l = document.createElement('span'), r = document.createElement('span'), ok = size >= b;
+    li.className = ok ? 'yes' : ''; l.textContent = `${ok ? '✓' : '·'} ${name}`; r.textContent = ok ? use : 'needs more memory'; li.append(l, r); return li;
+  }));
 }
 $('vram').addEventListener('input', fit); fit();
 
@@ -83,3 +87,9 @@ function show(n) {
 }
 commands.forEach(([name], n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => show(n)); $('list').append(b); });
 show(0);
+
+$('heroCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('heroLine').textContent); $('heroCopy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('heroLine')); $('heroCopy').textContent = 'Press Ctrl+C'; }
+  setTimeout(() => { $('heroCopy').textContent = 'Copy'; }, 2500);
+});

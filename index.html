@@ -16,26 +16,30 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top dark">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><span class="mini" data-panda="head"></span>Panda Code</a>
     <nav aria-label="Main">
-      <a href="#features">Features</a><a href="#hardware">Your PC</a><a href="#commands">Commands</a><a href="#faq">Questions</a>
+      <a href="#features">Features</a><a href="#hardware">Hardware</a><a href="#commands">Commands</a><a href="#faq">FAQ</a>
       <a href="https://github.com/adammarosvari01-web/panda-code" rel="noreferrer">GitHub</a>
-      <a class="button small" href="#install">Install</a>
+      <a href="account.html#login">Log in</a>
+      <a class="button small" href="account.html">Sign up</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero dark">
+  <section class="hero">
     <div class="wrap">
-      <h1>Your code. Your model. Your computer.</h1>
-      <p class="lede">Panda Code is a free coding agent for local AI. It reads your project, edits files, runs commands and checks its own work.</p>
-      <p class="row"><a class="button" href="#install">Install Panda Code</a><a class="button line" href="#features">See what it does</a></p>
+      <h1>The coding agent for local AI</h1>
+      <p class="lede">Panda Code reads your project, edits files, runs commands and checks its own work, with a model that runs on your own computer.</p>
+      <div class="quick">
+        <code id="heroLine">npm install -g github:adammarosvari01-web/panda-code</code>
+        <button class="button small" id="heroCopy" type="button">Copy</button>
+      </div>
+      <p class="meta"><span>Free and open source</span><span>MIT licence</span><span>Needs Node.js 20.3 or newer and Git</span></p>
       <figure class="show">
-        <span class="hugger" data-panda="head"></span>
-        <span class="paw left" aria-hidden="true"></span><span class="paw right" aria-hidden="true"></span>
+        <span class="sitter" data-panda="head"></span>
         <div class="session">
           <div class="bar"><i></i><i></i><i></i><span>panda-code — session</span></div>
           <div class="log" id="log" role="log" aria-label="Example session"></div>
@@ -47,73 +51,44 @@
 
   <section class="works" aria-labelledby="works-h">
     <div class="wrap">
-      <h2 id="works-h">Works with the server you already use</h2>
-      <ul><li>Ollama</li><li>LM Studio</li><li>llama.cpp</li><li>Any OpenAI-compatible server</li></ul>
+      <h2 id="works-h">Works with your local model server</h2>
+      <ul><li>Ollama</li><li>LM Studio</li><li>llama.cpp</li><li>OpenAI-compatible</li></ul>
     </div>
   </section>
 
   <section id="features">
     <div class="wrap">
-      <h2>Made around the limits of local models</h2>
-      <p class="sub">Smaller memories, different habits, your own hardware. Panda Code is designed for that.</p>
-      <div class="bento">
-        <article class="wide dark">
-          <h3>It does the whole job</h3>
-          <p>Reads, edits, runs, reads the error and tries again.</p>
-          <ol class="loop"><li>Read</li><li>Edit</li><li>Run</li><li>Fix</li></ol>
-        </article>
-        <article>
-          <h3>Careful with context</h3>
-          <p>Long chats are compacted and your first request is kept.</p>
-          <div class="meter" aria-hidden="true"><i></i></div>
-          <p class="mono">/compact</p>
-        </article>
-        <article>
-          <h3>You stay in control</h3>
-          <p>It asks before it edits or runs anything.</p>
-          <div class="permit" aria-hidden="true"><b>Do you want to proceed?</b><span>Yes</span><span>No</span></div>
-        </article>
-        <article>
-          <h3>Ready when you are</h3>
-          <p>If your local Ollama is off, Panda Code starts it.</p>
-          <pre aria-hidden="true">$ pandacode
-Starting ollama serve…</pre>
-        </article>
-        <article>
-          <h3>Help for smaller models</h3>
-          <p>No built-in tool calling? It switches to a text format so the model can still work.</p>
-        </article>
-        <article class="full">
-          <h3>Your model stays on your machine</h3>
-          <p>The AI runs locally. Web search and downloads go online only when they are used.</p>
-          <div class="herd" data-crowd="7"></div>
-        </article>
-      </div>
+      <div class="intro"><h2>Built around the limits of local models</h2><p>Smaller context, varied tool support and your own hardware. Panda Code is designed for all three.</p></div>
+      <ul class="features">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7M17 15l3 3-3 3"/></svg><h3>Completes the task</h3><p>It reads, edits, runs, reads the error and tries again.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4"/></svg><h3>Asks before acting</h3><p>You approve edits and commands, and <code>/undo</code> takes file changes back.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M9 12h6"/></svg><h3>Manages context</h3><p>Long conversations are compacted and your original request is kept.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg><h3>Supports smaller models</h3><p>Without built-in tool calling it switches to a text format.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><h3>Starts Ollama for you</h3><p>If your local Ollama is not running, Panda Code launches it.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v9H5z"/></svg><h3>Keeps the model local</h3><p>The AI runs on your machine. Web search and downloads go online only when used.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section id="hardware" class="dark">
-    <div class="wrap two">
-      <div>
-        <h2>What can your computer run?</h2>
-        <p class="sub">Move the slider to your graphics card memory.</p>
-        <label class="slider" for="vram">Graphics memory <output id="gb">24 GB</output></label>
-        <input id="vram" type="range" min="4" max="48" step="2" value="24">
-        <p class="fine">A rough rule of thumb for 4-bit models with a moderate context. Real needs vary by model.</p>
-      </div>
-      <div class="result" role="status">
-        <span class="face" id="face"></span>
-        <p class="size" id="size"></p>
-        <p id="verdict"></p>
+  <section id="hardware">
+    <div class="wrap">
+      <div class="intro"><h2>What can your computer run?</h2><p>Set your graphics card memory for a rough idea of model size.</p></div>
+      <div class="panel hw">
+        <div>
+          <label class="slider" for="vram">Graphics memory <output id="gb">24 GB</output></label>
+          <input id="vram" type="range" min="4" max="48" step="2" value="24">
+          <ul class="tiers" id="tiers"></ul>
+          <p class="fine">A rule of thumb for 4-bit models with a moderate context. Real needs vary by model.</p>
+        </div>
+        <div class="result" role="status"><span class="face" id="face"></span><p class="size" id="size"></p><p id="verdict"></p></div>
       </div>
     </div>
   </section>
 
   <section id="commands">
     <div class="wrap">
-      <h2>Small commands, big help</h2>
-      <p class="sub">Pick one to see what it is for.</p>
-      <div class="explorer">
+      <div class="intro"><h2>Commands worth knowing</h2><p>Type a slash inside Panda Code to see them all.</p></div>
+      <div class="panel explorer">
         <div class="list" id="list" role="group" aria-label="Commands"></div>
         <div class="detail" aria-live="polite"><h3 id="cname"></h3><p id="ctext"></p><pre id="cdemo"></pre></div>
       </div>
@@ -121,17 +96,16 @@ Starting ollama serve…</pre>
   </section>
 
   <section class="compare">
-    <div class="wrap narrow">
-      <h2>Local or cloud?</h2>
-      <p class="sub">An honest comparison. Both have their place.</p>
-      <div class="scroll">
+    <div class="wrap">
+      <div class="intro"><h2>Local or cloud?</h2><p>An honest comparison. Both have their place.</p></div>
+      <div class="panel scroll">
         <table>
           <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Panda Code with a local model</th><th scope="col">A typical cloud assistant</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Where the model runs</th><td>Your computer</td><td>Someone else's servers</td></tr>
+            <tr><th scope="row">Where the model runs</th><td>Your computer</td><td>The provider's servers</td></tr>
             <tr><th scope="row">Price per message</th><td>None, you pay for electricity</td><td>Subscription or usage fees</td></tr>
-            <tr><th scope="row">Works without internet</th><td>The chat with your model does</td><td>No</td></tr>
-            <tr><th scope="row">Hardware needed</th><td>A capable computer</td><td>Almost any device</td></tr>
+            <tr><th scope="row">Without internet</th><td>The chat with your model works</td><td>Does not work</td></tr>
+            <tr><th scope="row">Hardware</th><td>A capable computer</td><td>Almost any device</td></tr>
             <tr><th scope="row">Largest models</th><td>Limited by your memory</td><td>Usually bigger and stronger</td></tr>
           </tbody>
         </table>
@@ -139,36 +113,45 @@ Starting ollama serve…</pre>
     </div>
   </section>
 
-  <section id="install" class="dark">
-    <div class="wrap narrow">
-      <h2>Up and running in three steps</h2>
-      <ol class="steps">
-        <li><span data-panda="wink"></span><h3>Install</h3><p>Run the command below.</p></li>
-        <li><span data-panda="cool"></span><h3>Pick a model</h3><p>Use yours, or choose from the list.</p></li>
-        <li><span data-panda="wow"></span><h3>Ask</h3><p>Type <code>pandacode</code> in your project.</p></li>
-      </ol>
-      <div class="tabs" role="group" aria-label="Operating system" id="tabs"></div>
-      <div class="code"><pre id="line" tabindex="0"></pre><button class="button" id="copy" type="button">Copy command</button></div>
-      <p id="after"></p>
-      <p class="fine">Some newer features are tested on Linux only.</p>
+  <section id="install">
+    <div class="wrap">
+      <div class="intro"><h2>Get started</h2><p>One command, then type <code>pandacode</code> inside your project.</p></div>
+      <div class="panel setup">
+        <ol class="steps">
+          <li><h3>Install</h3><p>Run the command for your system.</p></li>
+          <li><h3>Pick a model</h3><p>Use one you have, or choose from the list for your PC.</p></li>
+          <li><h3>Ask</h3><p>Describe the task in plain words.</p></li>
+        </ol>
+        <div>
+          <div class="tabs" role="group" aria-label="Operating system" id="tabs"></div>
+          <div class="code"><pre id="line" tabindex="0"></pre><button class="button small" id="copy" type="button">Copy command</button></div>
+          <p id="after"></p>
+          <p class="fine">Some newer features are tested on Linux only.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="faq">
-    <div class="wrap narrow">
-      <h2>Questions</h2>
-      <details><summary>Does it cost anything?</summary><p>No. Panda Code is open source under the MIT licence, and a local model has no price per message.</p></details>
-      <details><summary>Does my code leave my computer?</summary><p>With a local model, your conversations with it stay on your machine. Web search and downloads connect to the internet when you use them. If you point Panda Code at a remote server, your code goes to that server.</p></details>
-      <details><summary>Which model should I start with?</summary><p>One that fits fully in your graphics memory. With Ollama and no models installed, Panda Code lists the ones that suit your computer.</p></details>
-      <details><summary>Which systems does it run on?</summary><p>Windows, macOS and Linux. On macOS and Linux it needs Node.js 20.3 or newer.</p></details>
+    <div class="wrap faq">
+      <div class="intro"><h2>Frequently asked questions</h2></div>
+      <div>
+        <details><summary>Does it cost anything?</summary><p>No. Panda Code is open source under the MIT licence, and a local model has no price per message.</p></details>
+        <details><summary>Does my code leave my computer?</summary><p>With a local model, your conversations with it stay on your machine. Web search and downloads connect to the internet when you use them. If you point Panda Code at a remote server, your code goes to that server.</p></details>
+        <details><summary>Which model should I start with?</summary><p>One that fits fully in your graphics memory. With Ollama and no models installed, Panda Code lists the ones that suit your computer.</p></details>
+        <details><summary>Which systems does it run on?</summary><p>Windows, macOS and Linux. On macOS and Linux it needs Node.js 20.3 or newer.</p></details>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="dark">
-  <div class="wrap end"><h2>Give your computer a panda.</h2><p class="row"><a class="button" href="#install">Install Panda Code</a><a class="button line" href="den.html">Visit the panda den</a></p></div>
-  <div class="crowd" data-crowd="13"></div>
-  <div class="wrap foot"><p>Panda Code. This page sends nothing anywhere.</p><a href="#main">Back to top</a></div>
+<footer>
+  <div class="wrap end">
+    <span class="mark" data-panda="head"></span>
+    <h2>Give your computer a panda.</h2>
+    <p class="row"><a class="button" href="#install">Get started</a><a class="button line" href="https://github.com/adammarosvari01-web/panda-code" rel="noreferrer">View on GitHub</a></p>
+  </div>
+  <div class="wrap foot"><p>Panda Code</p><nav aria-label="Footer"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="den.html">Panda den</a><a href="#main">Back to top</a></nav></div>
 </footer>
 <script src="pandas.js"></script>
 <script src="app.js"></script>
