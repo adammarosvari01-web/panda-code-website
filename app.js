@@ -28,7 +28,6 @@ let turn = 0;
 function row(kind) { const d = document.createElement('div'); d.className = kind; $('log').append(d); return d; }
 async function play(n) {
   const mine = ++turn, s = sessions[n];
-  [...$('chips').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
   $('log').replaceChildren();
   const ask = row('ask typing'), name = document.createElement('b'), words = document.createElement('span');
   name.textContent = '❯ panda-code'; ask.append(name, words);
@@ -37,9 +36,13 @@ async function play(n) {
   ask.classList.remove('typing');
   for (const [kind, text] of s.lines) { await sleep(750); if (mine !== turn) return; row(kind).textContent = text; $('log').scrollTop = $('log').scrollHeight; }
 }
-sessions.forEach((s, n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.chip; b.addEventListener('click', () => play(n)); $('chips').append(b); });
-// starts when it scrolls into view, so nobody misses the beginning
-new IntersectionObserver((seen, watcher) => { if (seen.some(e => e.isIntersecting)) { watcher.disconnect(); if (!turn) play(0); } }, { threshold: .35 }).observe($('log'));
+// the sessions take turns, a new one every 10 seconds, starting when the terminal comes into view
+let shown = 0;
+new IntersectionObserver((seen, watcher) => {
+  if (!seen.some(e => e.isIntersecting)) return;
+  watcher.disconnect(); play(0);
+  setInterval(() => { if (!document.hidden) play(shown = (shown + 1) % sessions.length); }, 10000);
+}, { threshold: .35 }).observe($('log'));
 
 const raw = 'https://raw.githubusercontent.com/adammarosvari01-web/panda-code/main/';
 const systems = [

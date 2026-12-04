@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panda Code working time</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="panda.svg">
+<link rel="stylesheet" href="style.css?v=1796416750">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mini" data-panda="head"></span>Panda Code</a>
+    <nav aria-label="Main"><a href="index.html">Back to the site</a></nav>
+  </div>
+</header>
+<main class="account">
+  <section class="panel card usage" aria-labelledby="usage-h">
+    <h1 id="usage-h">Time Panda Code has worked</h1>
+    <p class="hint">In Panda Code type <code>/usage export</code>, then choose the file <code>panda-usage.json</code> from your home folder. It is read in your browser and not uploaded.</p>
+    <label class="button line pick">Choose usage file<input id="file" type="file" accept=".json,application/json"></label>
+    <div id="stats" hidden>
+      <p class="total" id="total"></p>
+      <p class="hint" id="sums"></p>
+      <ol class="week" id="week" aria-label="Last seven days"></ol>
+      <button class="button line small" id="forget" type="button">Forget this</button>
+    </div>
+    <p class="status bad" id="fileerr" role="status"></p>
+  </section>
+</main>
+<script src="pandas.js?v=1796416750"></script>
+<script src="usage.js?v=1796416750"></script>
+</body>
+</html>
