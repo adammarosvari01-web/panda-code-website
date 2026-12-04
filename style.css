@@ -44,8 +44,8 @@ nav a.button, nav a.button:hover { color: var(--b); }
 .quick code { background: none; padding: 0; font-size: .84rem; overflow-wrap: anywhere; min-width: 0; }
 .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.8rem; max-width: none; margin-top: 1.2rem; font-size: .84rem; color: var(--mute); }
 .meta span::before { content: "✓"; color: var(--w); margin-right: .45rem; }
-.show { position: relative; width: min(940px, 100%); margin: 2rem auto 0; padding-top: 66px; text-align: left; }
-.sitter { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 96px; }
+.show { position: relative; width: min(940px, 100%); margin: 2rem auto 0; padding-top: 94px; text-align: left; }
+.sitter { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 116px; }
 .session { position: relative; background: #0d100f; border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; overflow: hidden; box-shadow: 0 50px 110px -40px rgba(255, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .06); }
 .bar { display: flex; align-items: center; gap: 8px; padding: 13px 18px; background: #171b19; border-bottom: 1px solid rgba(255, 255, 255, .06); }
 .bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
@@ -186,3 +186,7 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 .team li { flex: 0 1 250px; display: grid; justify-items: center; text-align: center; background: var(--panel); border: 1px solid var(--edge); border-radius: 18px; padding: 1.8rem 1.4rem; }
 .team img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, .35); margin-bottom: 1rem; }
 .team p { margin-top: .25rem; font-size: .92rem; color: var(--mute); }
+
+/* the panda, shaded */
+.pd .rim { stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; }
+.sitter, .mark { filter: drop-shadow(0 10px 22px rgba(255, 255, 255, .16)); }
