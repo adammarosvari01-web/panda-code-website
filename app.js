@@ -34,15 +34,23 @@ async function play(n) {
   const quoted = `"${s.ask}"`;
   for (let i = 1; i <= quoted.length; i++) { words.textContent = quoted.slice(0, i); await sleep(28); if (mine !== turn) return; }
   ask.classList.remove('typing');
-  for (const [kind, text] of s.lines) { await sleep(750); if (mine !== turn) return; row(kind).textContent = text; $('log').scrollTop = $('log').scrollHeight; }
+  // every line is typed out too
+  for (const [kind, text] of s.lines) {
+    await sleep(220); if (mine !== turn) return;
+    const line = row(kind + ' typing');
+    for (let i = 2; i < text.length + 2; i += 2) { line.textContent = text.slice(0, i); $('log').scrollTop = $('log').scrollHeight; await sleep(14); if (mine !== turn) return; }
+    line.classList.remove('typing');
+  }
 }
-// the sessions take turns, a new one every 10 seconds, starting when the terminal comes into view
-let shown = 0;
-new IntersectionObserver((seen, watcher) => {
-  if (!seen.some(e => e.isIntersecting)) return;
-  watcher.disconnect(); play(0);
-  setInterval(() => { if (!document.hidden) play(shown = (shown + 1) % sessions.length); }, 10000);
-}, { threshold: .35 }).observe($('log'));
+// the sessions take turns every 10 seconds; typing starts again each time the terminal comes back into view
+let shown = 0, timer = 0;
+new IntersectionObserver(seen => {
+  const visible = seen[seen.length - 1].isIntersecting;
+  if (!visible) { clearInterval(timer); timer = 0; return; }
+  if (timer) return;
+  play(shown);
+  timer = setInterval(() => { if (!document.hidden) play(shown = (shown + 1) % sessions.length); }, 10000);
+}).observe($('log'));
 
 const raw = 'https://raw.githubusercontent.com/adammarosvari01-web/panda-code/main/';
 const systems = [
