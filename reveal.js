@@ -6,7 +6,7 @@
     '.hero h1, .hero .lede, .hero .quick, .hero .meta, .hero .show',
     '.works h2, .works li',
     '.intro', '.features li', '.hw > div', '.explorer > div', '.compare .panel', 'tbody tr',
-    '.steps li', '.setup > div', 'details', '.end > *', '.foot', '.card.usage',
+    '.steps li', '.setup > div', 'details', '.end > *', '.team li', '.foot', '.card.usage',
   ];
   const watcher = new IntersectionObserver(entries => {
     // those that arrive together take turns
