@@ -10,15 +10,18 @@
   ];
   const watcher = new IntersectionObserver(entries => {
     // those that arrive together take turns
-    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+    entries.filter(e => e.isIntersecting && !e.target.classList.contains('in')).forEach((e, i) => {
       e.target.style.setProperty('--delay', Math.min(i, 6) * 0.14 + 's');
-      e.target.classList.add('in'); watcher.unobserve(e.target);
+      e.target.classList.add('in');
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  // Once something is well off the screen it is reset, so it appears again next time. The wide margin
+  // is larger than the distance it slides, so an element at the edge can never flicker.
+  const leaver = new IntersectionObserver(entries => {
+    for (const e of entries) if (!e.isIntersecting && !e.target.contains(document.activeElement)) e.target.classList.remove('in');
+  }, { rootMargin: '90px 0px 90px 0px' });
   for (const el of document.querySelectorAll(groups.join(', '))) {
-    el.classList.add('reveal'); watcher.observe(el);
-    // once it has arrived it is an ordinary element again, so hover effects behave
-    el.addEventListener('animationend', e => { if (e.target === el && e.animationName === 'rise') el.classList.remove('reveal', 'in'); });
+    el.classList.add('reveal'); watcher.observe(el); leaver.observe(el);
   }
   // keyboard users can jump to something that has not appeared yet
   addEventListener('focusin', e => { const hidden = e.target.closest('.reveal:not(.in)'); if (hidden) hidden.classList.add('in'); });
