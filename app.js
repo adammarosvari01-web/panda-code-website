@@ -1,0 +1,85 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+
+const sessions = [
+  { chip: 'Flaky test', ask: 'the invoice test is flaky — find and fix it', lines: [
+    ['step', '· reads 14 files, traces billing/invoice.ts → tests/invoice.test.ts'],
+    ['good', '✓ root cause: a shared clock mocked across tests leaks into the retry queue'],
+    ['step', '· patches 2 files, adds an isolation guard in setup.ts'],
+    ['bad', '! first run: 1 failure — assertion order depended on test execution order'],
+    ['step', '· rewrites the expectation to be order-independent, re-runs'],
+    ['done', '✓ all 48 tests pass  ·  ✓ build clean  ·  fix ready to commit']] },
+  { chip: 'Crashing script', ask: 'shop.py crashes, fix it', lines: [
+    ['step', '· runs python3 shop.py, reads the traceback'],
+    ['good', '✓ root cause: one item uses "quantity" where the code reads "qty"'],
+    ['step', '· fixes the data in shop.py, runs it again'],
+    ['done', '✓ script runs  ·  total prints correctly']] },
+  { chip: 'Dark mode', ask: 'add a dark mode switch', lines: [
+    ['step', '· searches for the theme colours, reads app.js and style.css'],
+    ['good', '✓ plan: colours become variables, one button flips them'],
+    ['step', '· edits 2 files, previews the page'],
+    ['bad', '! preview: the footer text is too faint in dark mode'],
+    ['step', '· raises the contrast, previews again'],
+    ['done', '✓ switch works  ·  ✓ nothing measured is wrong']] },
+];
+let turn = 0;
+function row(kind) { const d = document.createElement('div'); d.className = kind; $('log').append(d); return d; }
+async function play(n) {
+  const mine = ++turn, s = sessions[n];
+  [...$('chips').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  $('log').replaceChildren();
+  const ask = row('ask typing'), name = document.createElement('b'), words = document.createElement('span');
+  name.textContent = '❯ panda-code'; ask.append(name, words);
+  const quoted = `"${s.ask}"`;
+  for (let i = 1; i <= quoted.length; i++) { words.textContent = quoted.slice(0, i); await sleep(28); if (mine !== turn) return; }
+  ask.classList.remove('typing');
+  for (const [kind, text] of s.lines) { await sleep(750); if (mine !== turn) return; row(kind).textContent = text; $('log').scrollTop = $('log').scrollHeight; }
+}
+sessions.forEach((s, n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.chip; b.addEventListener('click', () => play(n)); $('chips').append(b); });
+// starts when it scrolls into view, so nobody misses the beginning
+new IntersectionObserver((seen, watcher) => { if (seen.some(e => e.isIntersecting)) { watcher.disconnect(); if (!turn) play(0); } }, { threshold: .35 }).observe($('log'));
+
+const raw = 'https://raw.githubusercontent.com/adammarosvari01-web/panda-code/main/';
+const systems = [
+  { name: 'Linux', line: `curl -fsSL ${raw}get-panda.sh | sh`, after: 'Needs Node.js 20.3 or newer. Then open a new terminal and type pandacode.' },
+  { name: 'macOS', line: `curl -fsSL ${raw}get-panda.sh | sh`, after: 'Needs Node.js 20.3 or newer. Then open a new terminal and type pandacode.' },
+  { name: 'Windows', line: `irm ${raw}get-panda.ps1 | iex`, after: 'Run this in PowerShell. It downloads the latest released panda.exe.' },
+];
+let current;
+function choose(s) { current = s; $('line').textContent = s.line; $('after').textContent = s.after; $('copy').textContent = 'Copy command'; for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === s.name); }
+for (const s of systems) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.name; b.addEventListener('click', () => choose(s)); $('tabs').append(b); }
+choose(systems[0]);
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(current.line); $('copy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('line')); $('copy').textContent = 'Selected, press Ctrl+C'; }
+});
+
+/* what fits: roughly 0.65 GB per billion parameters at 4-bit, plus room for the conversation */
+function fit() {
+  const v = +$('vram').value, size = Math.max(2, Math.round((v - 2.5) / .65));
+  $('gb').textContent = v + ' GB';
+  $('size').textContent = `Models up to about ${size} billion parameters`;
+  const [pose, text] = v <= 6 ? ['sleep', 'Small models. Good for short questions and small edits.'] : v <= 12 ? ['head', 'A solid start for everyday coding help.'] : v <= 20 ? ['wink', 'Comfortable for real work on small and medium projects.'] : v <= 32 ? ['cool', 'Great. Strong coding models fit here.'] : ['wow', 'A big den. Large models with room to spare.'];
+  $('verdict').textContent = text; $('face').innerHTML = pandaSVG(pose); $('face').style.width = 100 + v * 2.2 + 'px';
+}
+$('vram').addEventListener('input', fit); fit();
+
+const commands = [
+  ['/model', 'Switch brains', 'Pick any model your local server has.', '❯ /model\n  choose from your installed models'],
+  ['/doctor', 'Check your setup', 'See how much context Ollama really gives your model, and how to fix it if the AI keeps stopping.', '❯ /doctor\n  checks the server, model and context'],
+  ['/undo', 'Take it back', 'Reverts the file changes Panda made for your last request.', '❯ /undo\n  files go back to how they were'],
+  ['/compact', 'Make room', 'Summarises a long conversation so a small model can keep going.', '❯ /compact\n  keeps your request and the changed files'],
+  ['/effort', 'Choose how hard it works', 'From quick answers to careful work with several reviews.', '❯ /effort high\n  reads before changing, and verifies'],
+  ['/memory', 'Remember me', 'Lasting preferences, stored on your computer. List, remove or switch it off.', '❯ remember that I prefer short answers'],
+  ['/btw', 'Ask on the side', 'A read-only helper answers questions while the main work continues.', '❯ /btw what does this function do?'],
+  ['/flaws', 'Get a review', 'Reviews the whole project against its purpose without changing files.', '❯ /flaws\n  an honest list of what to improve'],
+];
+function show(n) {
+  const [name, title, text, demo] = commands[n];
+  [...$('list').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  $('cname').textContent = title; $('ctext').textContent = text; $('cdemo').textContent = demo;
+}
+commands.forEach(([name], n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => show(n)); $('list').append(b); });
+show(0);
