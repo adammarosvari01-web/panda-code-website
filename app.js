@@ -56,7 +56,7 @@ const raw = 'https://raw.githubusercontent.com/adammarosvari01-web/panda-code/ma
 const systems = [
   { name: 'Linux', line: `curl -fsSL ${raw}get-panda.sh | sh`, after: 'Needs Node.js 20.3 or newer. Then open a new terminal and type pandacode.' },
   { name: 'macOS', line: `curl -fsSL ${raw}get-panda.sh | sh`, after: 'Needs Node.js 20.3 or newer. Then open a new terminal and type pandacode.' },
-  { name: 'Windows', line: `irm ${raw}get-panda.ps1 | iex`, after: 'Run this in PowerShell. It downloads the latest released panda.exe.' },
+  { name: 'Windows', line: 'npm install -g github:adammarosvari01-web/panda-code', after: 'Needs Node.js 20.3 or newer and Git. Then open a new terminal and type pandacode.' },
 ];
 let current;
 function choose(s) { current = s; $('line').textContent = s.line; $('after').textContent = s.after; $('copy').textContent = 'Copy command'; for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === s.name); }

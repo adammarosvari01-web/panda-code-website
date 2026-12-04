@@ -85,7 +85,7 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 .slider { display: flex; justify-content: space-between; font-weight: 650; color: var(--w); }
 input[type="range"] { width: 100%; height: 2.4rem; accent-color: var(--w); }
 .tiers { list-style: none; margin-top: .6rem; }
-.tiers li { display: flex; justify-content: space-between; gap: 1rem; padding: .68rem 0; border-top: 1px solid var(--edge); font-size: .92rem; color: #6f6f6a; }
+.tiers li { display: flex; justify-content: space-between; gap: 1rem; padding: .68rem 0; border-top: 1px solid var(--edge); font-size: .92rem; color: #9a9a94; }
 .tiers li.yes { color: var(--w); }
 .result { display: grid; align-content: center; justify-items: center; text-align: center; border-left: 1px solid var(--edge); background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .1), transparent 70%); }
 .face { display: block; margin-bottom: 1.2rem; transition: width .25s; max-width: 70%; }
@@ -195,3 +195,17 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 .grip { position: absolute; top: 78px; z-index: 2; width: 46px; height: 32px; overflow: visible; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .55)); }
 .grip.left { left: calc(50% - 104px); }
 .grip.right { left: calc(50% + 58px); }
+
+/* phones: a tidy two-row menu with targets big enough for a thumb, and readable terminal text */
+@media (max-width: 640px) {
+  .top .wrap { position: relative; padding-block: .8rem .2rem; }
+  .top .brand { min-height: 44px; }
+  .top nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; font-size: .86rem; }
+  .top nav a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+  .top nav a.button { position: absolute; right: 0; top: .9rem; min-height: 42px; display: inline-flex; align-items: center; }
+  .foot nav { gap: 0 1.2rem; }
+  .foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .log { font-size: .88rem; height: 470px; padding: 16px 14px; }
+  .log .step { font-size: .84rem; }
+  .bar span { font-size: .72rem; }
+}
