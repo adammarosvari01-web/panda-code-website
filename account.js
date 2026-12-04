@@ -63,6 +63,8 @@ $('google').addEventListener('click', async () => {
 async function start() {
   setMode(location.hash === '#login' ? 'login' : 'signup');
   if (!ready) { $('off').hidden = false; $('google').disabled = true; for (const el of $('form').querySelectorAll('input, button')) el.disabled = true; if (SUPABASE_KEY && secret(SUPABASE_KEY)) say('config.js holds a secret key. Remove it and use the publishable key.', true); return; }
+  // the Google button only works once Google is turned on in Supabase
+  fetch(base + '/auth/v1/settings', { headers: { apikey: SUPABASE_KEY } }).then(r => r.json()).then(d => { if (d.external && !d.external.google) { $('google').disabled = true; $('google').lastChild.textContent = 'Google sign-in is not set up yet'; } }).catch(() => { });
   const query = new URLSearchParams(location.search);
   if (query.get('code') || query.get('error_description')) { // coming back from Google
     history.replaceState(null, '', location.pathname);
