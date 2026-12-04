@@ -30,17 +30,3 @@ for (const row of document.querySelectorAll('[data-crowd]')) {
   row.setAttribute('aria-hidden', 'true');
   row.innerHTML = Array.from({ length: +row.dataset.crowd }, (_, i) => `<span style="--i:${i};--s:${[1, .78, .9, 1.12, .7][i % 5]}">${pandaSVG(POSES[(i * 5 + 2) % POSES.length])}</span>`).join('');
 }
-
-// every panda on the page watches the pointer
-let looking = false;
-addEventListener('pointermove', e => {
-  if (looking || matchMedia('(prefers-reduced-motion: reduce)').matches) return; looking = true;
-  requestAnimationFrame(() => {
-    looking = false;
-    for (const svg of document.querySelectorAll('.pd')) {
-      const b = svg.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) continue;
-      const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), far = Math.hypot(dx, dy) || 1, r = Math.min(1, far / 220) * 1.5;
-      for (const p of svg.querySelectorAll('.pu')) p.style.transform = `translate(${dx / far * r}px, ${dy / far * r}px)`;
-    }
-  });
-});
