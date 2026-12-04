@@ -190,3 +190,8 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 /* the panda, shaded */
 .pd .rim { stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; }
 .sitter, .mark { filter: drop-shadow(0 10px 22px rgba(255, 255, 255, .16)); }
+
+/* paws curled over the top of the terminal, either side of the head */
+.grip { position: absolute; top: 72px; z-index: 2; width: 52px; height: 48px; overflow: visible; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .55)); }
+.grip.left { left: calc(50% - 112px); rotate: 6deg; }
+.grip.right { left: calc(50% + 60px); rotate: -6deg; }
