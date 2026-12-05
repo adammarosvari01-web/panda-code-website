@@ -243,3 +243,6 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 .blob::after { inset: 45px; animation-duration: 4.3s; animation-direction: reverse; }
 @keyframes wobble { 0%, 100% { rotate: 0deg; scale: 1.15 .85; } 50% { rotate: 180deg; scale: .85 1.15; } }
 @media print { .blob { display: none; } }
+/* two columns fit a phone without sideways scrolling */
+.compare table { min-width: 0; width: 100%; }
+.compare th, .compare td { white-space: normal; }
