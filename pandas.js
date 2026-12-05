@@ -38,3 +38,9 @@ document.addEventListener('click', e => {
   if (!panda) return;
   panda.classList.remove('joy'); panda.getBoundingClientRect(); panda.classList.add('joy');
 });
+// a soft blob of light that drifts after the mouse
+if (matchMedia('(pointer: fine)').matches) {
+  const blob = document.createElement('div'); blob.className = 'blob'; blob.setAttribute('aria-hidden', 'true'); document.body.append(blob);
+  addEventListener('pointermove', e => { blob.style.translate = `${e.clientX}px ${e.clientY}px`; blob.classList.add('on'); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => blob.classList.remove('on'));
+}
