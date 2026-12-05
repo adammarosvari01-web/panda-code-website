@@ -26,9 +26,17 @@ const sessions = [
 ];
 let turn = 0;
 function row(kind) { const d = document.createElement('div'); d.className = kind; $('log').append(d); return d; }
+// the panda on top watches the session and reacts to it
+let face = 'head';
+function mood(pose, jump) {
+  const seat = document.querySelector('.sitter');
+  if (pose !== face) seat.innerHTML = pandaSVG(face = pose);
+  if (jump) seat.querySelector('.pd').classList.add('joy');
+}
 async function play(n) {
   const mine = ++turn, s = sessions[n];
   $('log').replaceChildren();
+  mood('head');
   const ask = row('ask typing'), name = document.createElement('b'), words = document.createElement('span');
   name.textContent = '❯ panda-code'; ask.append(name, words);
   const quoted = `"${s.ask}"`;
@@ -40,6 +48,9 @@ async function play(n) {
     const line = row(kind + ' typing');
     for (let i = 2; i < text.length + 2; i += 2) { line.textContent = text.slice(0, i); $('log').scrollTop = $('log').scrollHeight; await sleep(14); if (mine !== turn) return; }
     line.classList.remove('typing');
+    if (kind === 'bad') mood('wow');
+    else if (kind === 'good') mood('head', true);
+    else if (kind === 'done') mood('wink', true);
   }
 }
 // the sessions take turns every 10 seconds; typing starts again each time the terminal comes back into view
@@ -64,10 +75,12 @@ const systems = [
 let current;
 function choose(s) { current = s; $('line').textContent = s.line; $('after').textContent = s.after; $('copy').textContent = 'Copy command'; for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === s.name); }
 for (const s of systems) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.name; b.addEventListener('click', () => choose(s)); $('tabs').append(b); }
-choose(systems[0]);
+const agent = navigator.userAgent;
+choose(systems[/Windows/.test(agent) ? 2 : /Macintosh|Mac OS X/.test(agent) ? 1 : 0]);
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(current.line); $('copy').textContent = 'Copied'; }
   catch { getSelection().selectAllChildren($('line')); $('copy').textContent = 'Selected, press Ctrl+C'; }
+  setTimeout(() => { $('copy').textContent = 'Copy command'; }, 2500);
 });
 
 /* what fits: roughly 0.65 GB per billion parameters at 4-bit, plus room for the conversation */
@@ -107,3 +120,17 @@ $('heroCopy').addEventListener('click', async () => {
   catch { getSelection().selectAllChildren($('heroLine')); $('heroCopy').textContent = 'Press Ctrl+C'; }
   setTimeout(() => { $('heroCopy').textContent = 'Copy'; }, 2500);
 });
+
+// a soft light follows the pointer across the cards
+document.addEventListener('pointermove', e => {
+  const card = e.target.closest('.features li, .panel, .team li');
+  if (!card) return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--mx', e.clientX - box.left + 'px'); card.style.setProperty('--my', e.clientY - box.top + 'px');
+}, { passive: true });
+// the menu shows which section is on screen
+const links = [...document.querySelectorAll('.top nav a[href^="#"]:not(.button)')];
+const spy = new IntersectionObserver(entries => {
+  for (const e of entries) for (const a of links) if (a.hash === '#' + e.target.id) { if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
+}, { rootMargin: '-45% 0px -50% 0px' });
+for (const a of links) spy.observe(document.querySelector(a.hash));

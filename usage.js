@@ -5,8 +5,8 @@
   const long = ms => ms >= 3600000 ? `${Math.floor(ms / 3600000)} h ${Math.floor(ms / 60000) % 60} min` : ms >= 60000 ? `${Math.floor(ms / 60000)} min ${Math.floor(ms / 1000) % 60} s` : `${Math.floor(ms / 1000)} s`;
   const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   function clean(u) {
-    if (!u || typeof u.total_ms !== 'number' || !(u.total_ms >= 0) || typeof u.days !== 'object' || !u.days) throw new Error('bad');
-    return { total_ms: u.total_ms, tasks: Math.max(0, Number(u.tasks) || 0), days: u.days };
+    if (!u || !Number.isFinite(u.total_ms) || u.total_ms < 0 || typeof u.days !== 'object' || !u.days) throw new Error('bad');
+    return { total_ms: u.total_ms, tasks: Number.isFinite(+u.tasks) ? Math.max(0, Math.floor(+u.tasks)) : 0, days: u.days };
   }
   function show(u) {
     const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { d, ms: Math.max(0, Number(u.days[dayKey(d)]) || 0) }; });

@@ -232,3 +232,7 @@ section.card.usage { background: var(--panel); padding: 2.2rem; }
 @keyframes wave { 0%, 50%, 100% { transform: rotate(0); } 58%, 74% { transform: rotate(-95deg); } 66%, 82% { transform: rotate(-65deg); } 90% { transform: rotate(0); } }
 @keyframes zz { 0% { opacity: 0; transform: translate(-3px, 5px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(5px, -9px); } }
 @keyframes joy { 18% { scale: 1.14 .84; } 42% { scale: .9 1.14; rotate: -7deg; } 64% { scale: 1.07 .94; rotate: 6deg; } 82% { scale: .98 1.03; rotate: -2deg; } }
+
+/* light under the pointer, and the current section in the menu */
+.features li:hover, .panel:hover, .team li:hover { background-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .1), transparent 70%); }
+.top nav a[aria-current] { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
